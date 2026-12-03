@@ -37,6 +37,7 @@
     "vue-tsc": "^3.3.14"
   },
   "overrides": {
+    "@vercel/cli-config": "0.4.0",
     "@vue/compiler-core": "3.6.0-rc.17",
     "@vue/compiler-dom": "3.6.0-rc.17",
     "@vue/compiler-sfc": "3.6.0-rc.17",
@@ -46,6 +47,8 @@
     "@vue/runtime-dom": "3.6.0-rc.17",
     "@vue/server-renderer": "3.6.0-rc.17",
     "@vue/shared": "3.6.0-rc.17",
+    "katex": "0.18.2",
+    "readdir-glob": "4.0.0",
     "vue": "3.6.0-rc.17"
   }
 }
