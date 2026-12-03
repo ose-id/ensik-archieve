@@ -14,38 +14,38 @@
     "migrate:legacy-owners": "bun scripts/migrate-legacy-owners.ts"
   },
   "dependencies": {
-    "@nuxt/fonts": "^1.2.0",
-    "@upstash/redis": "^1.40.0",
-    "@vercel/blob": "^2.8.2",
-    "sharp": "^0.35.5"
+    "@nuxt/fonts": "^1.2.2",
+    "@upstash/redis": "^1.41.1",
+    "@vercel/blob": "^2.9.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
-    "@iconify-json/mingcute": "^1.2.8",
-    "@nuxt/image": "^2.2.0",
+    "@iconify-json/mingcute": "^1.2.10",
+    "@nuxt/image": "^2.2.1",
     "@nuxtjs/color-mode": "^4.1.0",
-    "@unocss/eslint-config": "^66.12.0",
-    "@unocss/nuxt": "^66.12.0",
-    "@vueuse/core": "^15.0.0",
-    "@vueuse/nuxt": "^15.0.0",
-    "eslint": "^10.13.0",
-    "nuxt": "^4.6.3",
+    "@unocss/eslint-config": "^66.13.0",
+    "@unocss/nuxt": "^66.13.0",
+    "@vueuse/core": "^15.1.0",
+    "@vueuse/nuxt": "^15.1.0",
+    "eslint": "^10.16.0",
+    "nuxt": "^4.7.1",
     "nuxt-auth-utils": "0.5.33",
-    "unocss": "^66.12.0",
-    "vue": "3.6.0-rc.13",
-    "vue-router": "^5.4.0",
-    "vue-tsc": "^3.3.13"
+    "unocss": "^66.13.0",
+    "vue": "3.6.0-rc.17",
+    "vue-router": "^5.6.1",
+    "vue-tsc": "^3.3.14"
   },
   "overrides": {
-    "@vue/compiler-core": "3.6.0-rc.13",
-    "@vue/compiler-dom": "3.6.0-rc.13",
-    "@vue/compiler-sfc": "3.6.0-rc.13",
-    "@vue/compiler-ssr": "3.6.0-rc.13",
-    "@vue/reactivity": "3.6.0-rc.13",
-    "@vue/runtime-core": "3.6.0-rc.13",
-    "@vue/runtime-dom": "3.6.0-rc.13",
-    "@vue/server-renderer": "3.6.0-rc.13",
-    "@vue/shared": "3.6.0-rc.13",
-    "vue": "3.6.0-rc.13"
+    "@vue/compiler-core": "3.6.0-rc.17",
+    "@vue/compiler-dom": "3.6.0-rc.17",
+    "@vue/compiler-sfc": "3.6.0-rc.17",
+    "@vue/compiler-ssr": "3.6.0-rc.17",
+    "@vue/reactivity": "3.6.0-rc.17",
+    "@vue/runtime-core": "3.6.0-rc.17",
+    "@vue/runtime-dom": "3.6.0-rc.17",
+    "@vue/server-renderer": "3.6.0-rc.17",
+    "@vue/shared": "3.6.0-rc.17",
+    "vue": "3.6.0-rc.17"
   }
 }
