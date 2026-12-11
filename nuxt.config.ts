@@ -111,7 +111,6 @@ export default defineNuxtConfig({
       },
     },
     session: {
-      password: '',
       maxAge: 604800,
       cookie: {
         httpOnly: true,

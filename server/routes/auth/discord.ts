@@ -1,7 +1,9 @@
+import { sendRedirect } from 'nuxt/server';
+
 export default defineOAuthDiscordEventHandler({
   async onSuccess(event, { user, tokens }) {
     try {
-      if (!await verifyDiscordRole(event, tokens.access_token))
+      if (!await verifyDiscordRole(tokens.access_token))
         return sendRedirect(event, '/?error=unauthorized');
 
       await setUserSession(event, {

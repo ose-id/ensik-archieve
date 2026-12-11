@@ -14,7 +14,7 @@ useSeoMeta({
   title: 'Login - Ensik Archive',
 });
 
-const { fetch: fetchSession } = useUserSession();
+const { error: sessionError, fetch: fetchSession } = useUserSession();
 
 const password = ref('');
 const showPassword = ref(false);
@@ -41,6 +41,11 @@ async function handleSubmit() {
     });
 
     await fetchSession();
+    if (sessionError.value) {
+      error.value = 'Gagal memuat sesi. Silakan coba lagi.';
+      return;
+    }
+
     await navigateTo('/');
   }
   catch {

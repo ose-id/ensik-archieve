@@ -13,8 +13,8 @@ function hasFreshRoleVerification(value: Date | string | undefined, maxAgeSecond
     && Date.now() - verifiedAt <= maxAgeSeconds * 1000;
 }
 
-export async function verifyDiscordRole(event: H3Event, accessToken: string) {
-  const config = useRuntimeConfig(event);
+export async function verifyDiscordRole(accessToken: string) {
+  const config = useRuntimeConfig();
   const response = await fetch(
     `https://discord.com/api/v10/users/@me/guilds/${config.discordGuildId}/member`,
     {
@@ -44,20 +44,17 @@ export async function requireSiteAccess(event: H3Event) {
 }
 
 export async function requireOAuthUser(event: H3Event) {
-  const session = await getUserSession(event);
-  if (!session.user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: 'Discord authentication is required.',
-    });
-  }
+  const session = await requireUserSession(event, {
+    status: 401,
+    message: 'Discord authentication is required.',
+  });
 
   const config = useRuntimeConfig(event);
   if (hasFreshRoleVerification(session.roleVerifiedAt, config.discordRoleRecheckSeconds))
     return session.user;
 
   const accessToken = session.secure?.discordAccessToken;
-  if (!accessToken || !await verifyDiscordRole(event, accessToken)) {
+  if (!accessToken || !await verifyDiscordRole(accessToken)) {
     await clearUserSession(event);
     throw createError({
       statusCode: 403,

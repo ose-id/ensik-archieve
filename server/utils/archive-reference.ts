@@ -25,15 +25,15 @@ function deriveReferenceKeys(secret: string) {
 }
 
 function referenceSecret(event: H3Event) {
-  const password = useRuntimeConfig(event).session.password;
-  if (typeof password !== 'string' || password.length < 32) {
+  const secret = useRuntimeConfig(event).appSecret;
+  if (typeof secret !== 'string' || secret.length < 32) {
     throw createError({
       statusCode: 500,
       statusMessage: 'Archive media is not configured.',
     });
   }
 
-  return password;
+  return secret;
 }
 
 function createArchiveReference(pathname: string, secret: string) {

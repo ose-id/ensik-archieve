@@ -1,7 +1,7 @@
 export default defineNitroPlugin(() => {
   const config = useRuntimeConfig();
   const missing = [
-    ['NUXT_SESSION_PASSWORD', config.session.password],
+    ['NUXT_APP_SECRET', config.appSecret],
     ['NUXT_SITE_PASSWORD_HASH', config.sitePasswordHash],
     ['NUXT_OAUTH_DISCORD_CLIENT_ID', config.oauth.discord.clientId],
     ['NUXT_OAUTH_DISCORD_CLIENT_SECRET', config.oauth.discord.clientSecret],
@@ -14,8 +14,8 @@ export default defineNitroPlugin(() => {
   if (missing.length > 0)
     throw new Error(`Missing required runtime configuration: ${missing.join(', ')}`);
 
-  if (config.session.password.length < 32)
-    throw new Error('NUXT_SESSION_PASSWORD must contain at least 32 characters.');
+  if (config.appSecret.length < 32)
+    throw new Error('NUXT_APP_SECRET must contain at least 32 characters.');
 
   if (!/^\d{17,20}$/.test(config.oauth.discord.clientId))
     throw new Error('NUXT_OAUTH_DISCORD_CLIENT_ID must be a valid Discord snowflake.');
