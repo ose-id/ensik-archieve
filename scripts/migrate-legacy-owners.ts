@@ -41,7 +41,17 @@ export interface MigrationItem {
 const VARIANT_PREFIX = 'variants/';
 const INDEX_KEY = 'ensik:archive-index:v1';
 const SNOWFLAKE = /^\d{17,20}$/;
-const CONTENT_TYPES: Record<string, string> = { jpeg: 'image/jpeg', jpg: 'image/jpeg', png: 'image/png' };
+const CONTENT_TYPES: Record<string, string> = {
+  jpeg: 'image/jpeg',
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+};
+const FORMAT_EXTENSIONS: Record<string, string> = {
+  jpeg: 'jpg',
+  png: 'png',
+  webp: 'webp',
+};
 
 /** Legacy files live at the store root; app uploads and cached variants live in folders. */
 export function isLegacyPathname(pathname: string) {
@@ -67,13 +77,31 @@ export function planLegacyMigration(blobs: StoredBlob[], owners: Record<string, 
 }
 
 /** `users/<id>/<yyyy>/<mm>/<uuid>-<W>x<H>-t<uploadedAtMs>-<name>.<ext>`, the name the app generates on upload. */
-export function migratedPathname(item: MigrationItem, size: { height: number; width: number }) {
+export function migratedPathname(
+  item: MigrationItem,
+  size: { height: number; width: number },
+  format?: string,
+) {
   const uploadedAt = item.source.uploadedAt;
-  const extension = item.source.pathname.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase() ?? 'jpg';
+  const extension = (format && FORMAT_EXTENSIONS[format])
+    ?? item.source.pathname.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase()
+    ?? 'jpg';
   const legacyDate = item.source.pathname.match(/-img-(\d{2})-(\d{2})-(\d{4})-/);
-  const stem = (legacyDate
-    ? `arsip-${legacyDate[1]}-${legacyDate[2]}-${legacyDate[3]}`
-    : item.source.pathname.replace(/\.[^.]+$/, ''))
+  const legacyTimestamp = item.source.pathname.match(/-\d{13}-file(?:-[a-z0-9]+)?$/i);
+  let rawStem: string;
+  if (legacyDate) {
+    rawStem = `arsip-${legacyDate[1]}-${legacyDate[2]}-${legacyDate[3]}`;
+  }
+  else if (legacyTimestamp) {
+    const day = String(uploadedAt.getUTCDate()).padStart(2, '0');
+    const month = String(uploadedAt.getUTCMonth() + 1).padStart(2, '0');
+    const year = uploadedAt.getUTCFullYear();
+    rawStem = `arsip-${day}-${month}-${year}`;
+  }
+  else {
+    rawStem = item.source.pathname.replace(/\.[^.]+$/, '');
+  }
+  const stem = rawStem
     .replace(/[^\w-]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 80) || 'archive-image';
@@ -156,8 +184,8 @@ export async function runMigration(
 
     try {
       const data = await download(api, item.source.pathname);
-      const { autoOrient } = await sharp(data).metadata();
-      const target = migratedPathname(item, autoOrient);
+      const { autoOrient, format } = await sharp(data).metadata();
+      const target = migratedPathname(item, autoOrient, format);
       const extension = target.split('.').pop()!;
       await upload(api, target, data, CONTENT_TYPES[extension] ?? 'image/jpeg');
       await api.del(item.source.pathname);
